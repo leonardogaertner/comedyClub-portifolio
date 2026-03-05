@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* 1. Definição do Tema (Cores de Springfield e Weirdos) */
+@theme {
+  --color-springfield: #FFD90F;
+  --color-marge: #45B1E8;
+  --color-krusty: #FF5C5C;
+  --color-bart: #FF6B00;
+  
+  /* Sombras Brutais customizadas */
+  --shadow-brutal: 8px 8px 0px 0px rgba(0, 0, 0, 1);
+  --shadow-brutal-hover: 4px 4px 0px 0px rgba(0, 0, 0, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* 2. Estilos Base */
+@layer base {
+  body {
+    background-color: white;
+    color: black;
+    overflow-x: hidden;
+    font-family: sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* 3. Classes Utilitárias do Comedy Club (Brutalismo) */
+@layer components {
+  .brutal-card {
+    @apply bg-springfield border-4 border-black shadow-brutal 
+           hover:shadow-brutal-hover hover:translate-x-1 hover:translate-y-1
+           transition-all duration-100;
+  }
+
+  .brutal-btn {
+    @apply bg-krusty text-white font-black uppercase tracking-widest px-8 py-4 
+           border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]
+           active:shadow-none active:translate-x-[6px] active:translate-y-[6px]
+           transition-all;
+  }
+}
+
+/* Animação do Letreiro (Marquee) */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
 }
